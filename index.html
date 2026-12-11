@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARAKS G10 | Public Demo</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./fixtures.js" defer></script>
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div id="antenna" class="antenna" aria-hidden="true">
+        <div class="orbit"></div><div class="scan-beam"></div>
+        <div class="dish"><div class="reflector"></div><div class="spine"></div><div class="brace"></div><div class="feed"></div></div>
+        <div class="stand"></div>
+      </div>
+      <div class="intro">
+        <div class="wordmark">ARAKS <span>G10 · PUBLIC DEMO</span></div>
+        <h1>Շուկայի սկաների ցուցադրություն</h1>
+        <p>Սիմուլյացիոն տվյալներ · սահմանված սցենարներ · PARTIAL</p>
+      </div>
+      <div class="hero-controls">
+        <label>Գունային ռեժիմ<select id="theme"><option value="light">Լուսավոր</option><option value="dark">Մութ</option></select></label>
+        <div id="connection" class="status" role="status">Պատրաստ է սկանավորման</div>
+      </div>
+    </header>
+
+    <section class="card controls" aria-label="Սկանի ընտրանքներ">
+      <div class="scope">
+        <label>Բորսա<select id="exchange"><option>BINANCE</option><option>BYBIT</option><option>MEXC</option></select></label>
+        <label>Շուկա<select id="market"><option value="SPOT">Spot</option><option value="FUTURES">Futures · անժամկետ</option></select></label>
+        <label>Հետազոտական ուղի<select id="route">
+          <option value="ALL">Բոլոր ուղիները</option><option value="role">Role Reversal</option>
+          <option value="walls">Իրացվելիության պատեր</option><option value="pressure">Գնում / վաճառք</option>
+          <option value="response">Գնի արձագանք</option>
+        </select></label>
+        <button id="start" type="button">Բեռնել օրինակային սքանը</button>
+      </div>
+        </section>
+
+    <section class="card funnel" aria-label="Սկանի ծածկույթ">
+      <div class="section-title"><h2>Սկանի ընթացքը</h2></div>
+      <div id="funnel" class="phases"></div>
+      <p id="coverage" class="muted">Սկսելուց հետո այստեղ կերևա ամբողջ հասանելի ցուցակի ծածկույթը։</p>
+    </section>
+
+    <section class="card results" aria-label="Հետազոտական դիտարկումներ">
+      <div class="section-title"><h2>Դիտարկումներ</h2><span class="priority-label">DESCRIPTIVE_PRIORITY · ՕՐԻՆԱԿ</span></div>
+      <div id="views" class="tabs" role="group" aria-label="Հետազոտական ուղի">
+        <button type="button" data-view="all" aria-pressed="true">Բոլորը</button>
+        <button type="button" data-view="role" aria-pressed="false">Role Reversal</button>
+        <button type="button" data-view="walls" aria-pressed="false">Իրացվելիության պատեր</button>
+        <button type="button" data-view="pressure" aria-pressed="false">Գնում / վաճառք</button>
+        <button type="button" data-view="response" aria-pressed="false">Գնի արձագանք</button>
+      </div>
+      <div class="filters">
+        <label>Որոնել գործիքը<input type="search" id="search" placeholder="Օր. BTCUSDT" maxlength="50" spellcheck="false"></label>
+        <label>Կատեգորիա<select id="category"><option value="">Բոլորը</option></select></label>
+        <label>Դասավորել ըստ<select id="sort">
+          <option value="priority">Դիտարկման առաջնահերթություն</option>
+          <option value="pressure">Ճնշում</option><option value="move">Գնի արձագանք</option>
+          <option value="wall">Պատի նշանակալիություն</option><option value="signal">Ազդանշանի փուլ</option>
+          <option value="volume">24 ժ շրջանառություն</option><option value="quality">Որակ</option>
+          <option value="freshness">Թարմություն</option><option value="symbol">Գործիք</option>
+        </select></label>
+      </div>
+      <div id="observations" class="observations" aria-live="polite"></div>
+    </section>
+    <div class="footer">Սցենարները հորինված են։ Դասերը և թվերը նախապես սահմանված են։</div>
+  </main>
+  <dialog id="history">
+    <div class="section-title"><h2 id="history-title">Փուլերի պատմություն</h2><button id="close-history" class="subtle" type="button">Փակել</button></div>
+    <div id="history-content"></div>
+  </dialog>
+</body>
+</html>
+
